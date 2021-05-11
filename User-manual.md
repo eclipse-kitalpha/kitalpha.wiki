@@ -15,7 +15,7 @@
         * [Models Reference](https://github.com/eclipse/kitalpha/blob/master/emde/doc/plugins/org.polarsys.kitalpha.emde.doc/html/modelsreference.mediawiki)
   * Mass Editing and Visualization
     * Mass Editing and Visualization
-      * User's Guide
+      * Userâ€™s Guide
         * [Introduction](https://github.com/eclipse/kitalpha/blob/master/massactions/plugins/org.polarsys.kitalpha.massactions.doc/html/userManual/Introduction.mediawiki)
         * First Steps
           * [Opening the Views](https://github.com/eclipse/kitalpha/blob/master/massactions/plugins/org.polarsys.kitalpha.massactions.doc/html/userManual/firstSteps/OpeningTheView.mediawiki)
@@ -32,6 +32,14 @@
         * Extension Points References
           * [Column provider](https://github.com/eclipse/kitalpha/blob/master/massactions/plugins/org.polarsys.kitalpha.massactions.doc/html/references/apiReferences/ColumnProvider.mediawiki)
           * [Column filter](https://github.com/eclipse/kitalpha/blob/master/massactions/plugins/org.polarsys.kitalpha.massactions.doc/html/references/apiReferences/ColumnFilter.mediawiki)
+  * HTML Documentation Generation Technology
+    * [HTML Documentation Generation](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/kitalpha-docgen.mediawiki)
+      * [Setup documentation generation](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/common/kitalpha-docgen-setup.mediawiki)
+      * [Preferences](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/common/kitalpha-docgen-preferences.mediawiki)
+      * [Technology](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/common/kitalpha-docgen-technology.mediawiki)
+      * [Extensibility](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/common/kitalpha-docgen-extensibility.mediawiki)
+      * [Resources](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/common/kitalpha-docgen-resources.mediawiki)
+      * [Known Issues](https://github.com/eclipse/kitalpha/blob/master/Docgen/business/plugins/org.polarsys.kitalpha.doc.gen.business.core.doc/html/common/kitalpha-docgen-knownissues.mediawiki)
   * MDE RichText Widget
     * MDE Rich Text Widget
       * [Overview](https://github.com/eclipse/kitalpha/blob/master/richtext/doc/plugins/org.polarsys.kitalpha.richtext.widget.doc/html/overview.mediawiki)
@@ -73,7 +81,7 @@
             * UI editor
           * Viewpoint Generation
         * Conditional Activation of Viewpoints
-      * Viewpoint framework programmer's guide
+      * Viewpoint framework programmerâ€™s guide
         * Extending Viewpoint DSL
           * [Defining a new target application](https://github.com/eclipse/kitalpha/blob/master/architecture%20description/doc/plugins/org.polarsys.kitalpha.ad.doc/html/vpframeworkprogrammersguide/newTA.mediawiki)
         * Viewpoint Runtime
