@@ -3,6 +3,22 @@
 * [Introduction to Kitalpha](https://wiki.eclipse.org/images/9/97/Kitalpha-A01-Introduction-1.1.2.pdf)
 * [Viewpoint development](https://github.com/eclipse/kitalpha/wiki/Viewpoint-development)
 * [CTK (Core Technology Kit)](https://wiki.eclipse.org/Kitalpha/CTK)
+  * Extensibility
+    * [Modeling Extensibility](https://wiki.eclipse.org/images/8/87/Kitalpha-CTK-Metamodel_Extensibility-1.0.1.pdf)
+  * [Model Detachment](https://wiki.eclipse.org/images/a/ac/Kitalpha-CTK-ModelDetachment-1.0.2.pdf) - [Video](http://youtu.be/E_-2UKc-VdM)
+  * [Model Attachment](https://wiki.eclipse.org/EMF_DiffMerge) (Use the function of Diff/Merge to attach data previously detached.)
+  * Code Generation
+     * [Composer](https://wiki.eclipse.org/Kitalpha/CTK/Composer) (Presentation of Composer framework, that helps to structure common code generators)
+  * Transformation 
+     * [Transposer](https://wiki.eclipse.org/Kitalpha/CTK/Transposer) (Presentation of Transposer, that helps to define model transformations with Java rules)
+  * Validation 
+     * [Accuracy](https://wiki.eclipse.org/images/b/ba/Kitalpha-Accuracy-v0.2.pdf)
+* [Resource Reuse](https://wiki.eclipse.org/Kitalpha/CTK/ResourceReuse) (Kitalpha proposes a resource declaration and reuse mechanism)
+* HTML Documentation Generation
+  * A generation for ecore is available with Kitalpha.<br>
+  * [Capella whtml documentation generation](https://www.eclipse.org/capella/download.html)
+  * [xhtml DocGen Framework](https://wiki.eclipse.org/images/c/c5/Kitalpha-xhtmlDocGenFramework-1.0.0.pdf)
+  * [Contributive xhtml DocGen](https://wiki.eclipse.org/images/1/18/Contributive_xhtml_DocGen-1.0.0.pdf)
 
 ## Reference documents ##
 * Paper: [Development of Modelling Frameworks and Viewpoints with Kitalpha](http://www.dsmforum.org/events/DSM14/Papers/Langlois.pdf) - DSM 2014 Workshop at Splash 2014
