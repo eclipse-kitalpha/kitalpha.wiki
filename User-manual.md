@@ -1,3 +1,14 @@
+Presentation: [Introduction to Kitalpha](https://wiki.eclipse.org/images/9/97/Kitalpha-A01-Introduction-1.1.2.pdf)
+[Architecture Description / Viewpoint DSL](https://wiki.eclipse.org/Kitalpha/viewpoint)
+[CTK (Core Technology Kit)](https://wiki.eclipse.org/Kitalpha/CTK)
+
+= Reference documents =
+Paper: [Development of Modelling Frameworks and Viewpoints with Kitalpha](http://www.dsmforum.org/events/DSM14/Papers/Langlois.pdf) - DSM 2014 Workshop at Splash 2014 <br>
+Presentation: [Development of Modelling Frameworks and Viewpoints with Kitalpha](https://polarsys.org/wiki/images/d/da/DSM-Development_of_Modelling_Frameworks_and_Viewpoints_with_Kitalpha.pdf) - DSM 2014
+
+----
+
+
 * Kitalpha - Core Technology Kit Guide
   * [Overview](https://github.com/eclipse/kitalpha/blob/master/doc/plugins/org.polarsys.kitalpha.doc/html/ctk/overview.mediawiki)
   * Addons
