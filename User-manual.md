@@ -1,4 +1,4 @@
-## Instroduction ##
+## Introduction ##
 
 Presentation: [Introduction to Kitalpha](https://wiki.eclipse.org/images/9/97/Kitalpha-A01-Introduction-1.1.2.pdf)
 [Architecture Description / Viewpoint DSL](https://wiki.eclipse.org/Kitalpha/viewpoint)
