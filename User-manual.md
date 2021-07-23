@@ -8,9 +8,9 @@
   * [Model Detachment](https://wiki.eclipse.org/images/a/ac/Kitalpha-CTK-ModelDetachment-1.0.2.pdf) - [Video](http://youtu.be/E_-2UKc-VdM)
   * [Model Attachment](https://wiki.eclipse.org/EMF_DiffMerge) (Use the function of Diff/Merge to attach data previously detached.)
   * Code Generation
-     * [Composer](https://wiki.eclipse.org/Kitalpha/CTK/Composer) (Presentation of Composer framework, that helps to structure common code generators)
+     * [Composer](https://github.com/eclipse/kitalpha/wiki/Composer) (Presentation of Composer framework, that helps to structure common code generators)
   * Transformation 
-     * [Transposer](https://wiki.eclipse.org/Kitalpha/CTK/Transposer) (Presentation of Transposer, that helps to define model transformations with Java rules)
+     * [Transposer](https://github.com/eclipse/kitalpha/wiki/Transposer) (Presentation of Transposer, that helps to define model transformations with Java rules)
   * Validation 
      * [Accuracy](https://wiki.eclipse.org/images/b/ba/Kitalpha-Accuracy-v0.2.pdf)
 * [Resource Reuse](https://wiki.eclipse.org/Kitalpha/CTK/ResourceReuse) (Kitalpha proposes a resource declaration and reuse mechanism)
