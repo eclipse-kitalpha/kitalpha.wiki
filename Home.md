@@ -4,6 +4,7 @@ Welcome to the kitalpha wiki!
 * [Bug tracker](https://github.com/eclipse/kitalpha/issues)
 * [Mailing list](https://accounts.eclipse.org/mailing-list/kitalpha-dev)
 * [How to Contribute](https://github.com/eclipse/kitalpha/blob/master/CONTRIBUTING.md)
+* [Architecture of Kitalpha components](https://github.com/eclipse/kitalpha/wiki/Architecture)
 
 ### :gem: Community
 * Forum&emsp;[![ ](https://img.shields.io/badge/dynamic/json?label=Kitalpha%20-%20Capella%20Studio&color=ada5e4&labelColor=726BA6&style=square&query=$.category_list.categories.3.topic_count&url=https%3A%2F%2Fforum.mbse-capella.org%2Fcategories.json)](https://forum.mbse-capella.org/c/capella-studio-kitalpha/20)
