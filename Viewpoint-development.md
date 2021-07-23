@@ -10,3 +10,7 @@
 * [Viewpoint Lifecycle](https://wiki.eclipse.org/Kitalpha/viewpoint/lifecycle)
 * [Viewpoint Manager](https://wiki.eclipse.org/Kitalpha/viewpoint/viewpointManager)
 * [Viewpoint installation / uninstallation](https://wiki.eclipse.org/Kitalpha/viewpoint/installationUninstallation)
+
+# Migration #
+
+For any new version of Kitalpha it is strongly advised to generate all the artifacts of a viewpoint. Indeed, if the textual description does not change, the implementation can change or the generation adjusts implementation when used APIs change. 
