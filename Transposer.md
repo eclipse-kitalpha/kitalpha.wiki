@@ -6,7 +6,7 @@ Transposer provides a mechanism of rule inference and scheduling, supports incre
 
 # Tutorial
 
-Presentation: [Transposer](https://wiki.eclipse.org/images/9/92/Kitalpha-CTK-TR-Transposer.pdf)
-Presentation: [Cadence](https://wiki.eclipse.org/images/e/e3/Kitalpha-CTK-TR-Cadence.pdf) (used by Composer)
+* Presentation: [Transposer](https://wiki.eclipse.org/images/9/92/Kitalpha-CTK-TR-Transposer.pdf)
+* Presentation: [Cadence](https://wiki.eclipse.org/images/e/e3/Kitalpha-CTK-TR-Cadence.pdf) (used by Composer)
 
 
