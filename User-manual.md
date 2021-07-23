@@ -2,7 +2,7 @@
 
 * [Introduction to Kitalpha](https://wiki.eclipse.org/images/9/97/Kitalpha-A01-Introduction-1.1.2.pdf)
 * [Viewpoint development](https://github.com/eclipse/kitalpha/wiki/Viewpoint-development)
-* [CTK (Core Technology Kit)](https://wiki.eclipse.org/Kitalpha/CTK)
+* CTK (Core Technology Kit)
   * Extensibility
     * [Modeling Extensibility](https://wiki.eclipse.org/images/8/87/Kitalpha-CTK-Metamodel_Extensibility-1.0.1.pdf)
   * [Model Detachment](https://wiki.eclipse.org/images/a/ac/Kitalpha-CTK-ModelDetachment-1.0.2.pdf) - [Video](http://youtu.be/E_-2UKc-VdM)
