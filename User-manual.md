@@ -16,7 +16,7 @@
 * [Resource Reuse](https://wiki.eclipse.org/Kitalpha/CTK/ResourceReuse) (Kitalpha proposes a resource declaration and reuse mechanism)
 * HTML Documentation Generation
   * A generation for ecore is available with Kitalpha.<br>
-  * [Capella whtml documentation generation](https://www.eclipse.org/capella/download.html)
+  * [Capella xhtml documentation generation](https://www.eclipse.org/capella/download.html)
   * [xhtml DocGen Framework](https://wiki.eclipse.org/images/c/c5/Kitalpha-xhtmlDocGenFramework-1.0.0.pdf)
   * [Contributive xhtml DocGen](https://wiki.eclipse.org/images/1/18/Contributive_xhtml_DocGen-1.0.0.pdf)
 
