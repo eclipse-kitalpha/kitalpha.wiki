@@ -45,7 +45,7 @@
         * [Models Reference](https://github.com/eclipse/kitalpha/blob/master/emde/doc/plugins/org.polarsys.kitalpha.emde.doc/html/modelsreference.mediawiki)
   * Mass Editing and Visualization
     * Mass Editing and Visualization
-      * Userâ€™s Guide
+      * User's Guide
         * [Introduction](https://github.com/eclipse/kitalpha/blob/master/massactions/plugins/org.polarsys.kitalpha.massactions.doc/html/userManual/Introduction.mediawiki)
         * First Steps
           * [Opening the Views](https://github.com/eclipse/kitalpha/blob/master/massactions/plugins/org.polarsys.kitalpha.massactions.doc/html/userManual/firstSteps/OpeningTheView.mediawiki)
