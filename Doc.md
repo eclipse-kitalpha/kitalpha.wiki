@@ -57,6 +57,7 @@ Three concepts are introduced in this project:
 * Refinery: permits to complete the properties of the allocation model by making complex model browsing if it is necessary.
 
 The next schema shows an abstract description of the concepts introduced by Composer.
+
 ![image](https://user-images.githubusercontent.com/34767327/185394622-4b3dc741-5655-4df0-9905-5055e130349f.png)
 
 ## Interfaces
@@ -246,18 +247,50 @@ File name: [org.polarsys.kitalpha.composer.extension.points.IGenerator.java](htt
 # Transposer
 ## Objectives
 This project defines a generic and agnostic rule application tool. It is designed to be able to discover, infer and schedule application of provided rules. It can do model transformation, when applying transformation rules, other purposes may be impact analysis or model validation.
+Mostly, transposer is useful where the application is a set of tasks to be done
 
-The next schema shows the main considerations of a transformation tool.
-![image](https://user-images.githubusercontent.com/34767327/185395349-0b46cf00-6389-4d39-925c-cb6335026c72.png)
+![image](https://user-images.githubusercontent.com/34767327/185440056-844edf49-c0bb-4c16-87dc-212c05fdaf91.png)
 
+You will categorize tasks
 
-This abstract description of the model transformation concepts can be enlarged for Transposer, designed to become a generic and meta-model agnostic rule application tool, which can do model transformation:
-* Rule declaration
-* Rule inference
-* Scheduling
-* Extension
-* Iterativity
-* Extensible workflow with specific entry points (possibility to provide additional actions: basic type mapping, renaming, cleaning, lifecycle handling…).
+![image](https://user-images.githubusercontent.com/34767327/185440265-52d42f2c-060c-40bd-99fb-bee4d6da70f3.png)
+
+A 'rule' for each category of tasks
+* Yellow rule will perform tasks T0, T5, T6
+* Green rule will perform tasks T1, T9, T10
+* Orange will perform tasks T2, T3
+* Red will perform tasks T7, T8, T4
+
+Define tasks dependencies (or 'premices')
+
+![image](https://user-images.githubusercontent.com/34767327/185440414-c171480d-5b29-4501-b87e-0fe5848c15d6.png)
+
+And Transposer will find a way to perform all tasks according to dependencies
+Task T6 will be the first to be performed (no dependency to others tasks)
+After, T10, T4, ….. After ?
+
+When tasks have cycle dependencies, it will determine an order to be performed first ?
+
+![image](https://user-images.githubusercontent.com/34767327/185440587-41430cb0-d582-436e-95c7-e6f7fd9af4a6.png)
+
+* Between T8, T9, T3, T2
+* Between T3, T4, T5
+
+There is 2 mechanisms for cycle resolution, « Critical dependencies » vs « dependencies », as some dependencies can be considered as “more critical” than others
+
+![image](https://user-images.githubusercontent.com/34767327/185440685-9031743a-0cde-44ac-9d7e-53e18853a637.png)
+
+To make it work, it is possible to define two rules for a task, one Complete and one for Incomplete
+* T3, T9, T8, T2 will be performed as incomplete
+* Then, T3, T9, T8 and T2 will be performed as complete
+
+![image](https://user-images.githubusercontent.com/34767327/185440813-f5ba08fa-e007-4a8d-8225-ca1b77818988.png)
+
+The triggered order of tasks can be order can be
+* T6, T10 complete only (no cycle, no problem)
+* T3, T9, T8, T2, T1, T5, T4, T7, incomplete 
+* T3, T9, T8, T2, T1, T5, T4, T7 complete
+* T0 complete 
 
 ## Interfaces
 Transposer provides some Services allowing to call/manipulate it.
@@ -562,6 +595,8 @@ File name: [org.polarsys.kitalpha.cadence.core.api.IActivity.java](https://githu
 # Accuracy
 ## Objectives
 This project defines architecture to contribute and define easily OCL or JAVA Constraints for any EMF Modeling project. Accuracy uses is based on the EMF Validation Framework and Eclipse architecture profits by exploiting the concept of plug-in.
+
+![image](https://user-images.githubusercontent.com/34767327/185442419-809e5e78-1626-4bc3-8cfd-ce11e550c4f9.png)
 
 ## Extensibility
 Accuracy is an Eclipse plug-in that uses some kind files and defined an extension point. 
