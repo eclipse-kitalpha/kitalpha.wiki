@@ -6,7 +6,6 @@
   * Extensibility
     * [Modeling Extensibility](https://wiki.eclipse.org/images/8/87/Kitalpha-CTK-Metamodel_Extensibility-1.0.1.pdf)
   * [Model Detachment](https://wiki.eclipse.org/images/a/ac/Kitalpha-CTK-ModelDetachment-1.0.2.pdf) - [Video](http://youtu.be/E_-2UKc-VdM)
-  * [Model Attachment](https://wiki.eclipse.org/EMF_DiffMerge) (Use the function of Diff/Merge to attach data previously detached.)
   * Code Generation
      * [Composer](https://github.com/eclipse/kitalpha/wiki/Composer) (Presentation of Composer framework, that helps to structure common code generators)
   * Transformation 
