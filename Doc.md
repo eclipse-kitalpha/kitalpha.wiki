@@ -54,7 +54,7 @@ This project suggests doing to create code generation software, which will be ex
 * To define code generation strategies.
 
 Three concepts are introduced in this project:
-* Allocation model: may be compared to a generation plan, it defines generation properties and refers to the semantic metamodel;
+* Allocation metamodel: may be compared to a generation plan, it defines generation properties and refers to the semantic metamodel;
 * Strategy: permits to construct an allocation model conforms to a specific allocation metamodel;
 * Refinery: permits to complete the properties of the allocation model by making complex model browsing if it is necessary.
 
@@ -65,18 +65,18 @@ The next schema shows an abstract description of the concepts introduced by Comp
 ## Interfaces
 Composer provides some Services allowing to call/manipulate it.
 
-### GENERIC ALLOCATION METAMODEL 
+### Generic Allocation Model 
 This metamodel is a generic metamodel, which defines the common concepts for all allocation metamodels. It defines several classes as Root, File and Type. Type refers to a semantic element, i.e. from the semantic model.
-An allocation metamodel can be compared to a generation plan. It defines the concept of file. A file has a name and a path and contains types. Each type refers to an element of the semantic model. An allocation metamodel may be extended with several concepts. In the part 9 of this report, the advanced use case shows an example of an allocation metamodel that extends the generic allocation metamodel. 
+An allocation metamodel can be compared to a generation plan. It defines the concept of file. A file has a name and a path and contains types. Each type refers to an element of the semantic model. An allocation metamodel may be extended with several concepts.
 This separation of concerns allows the developer to make very simple generation scripts without concern about complicated computation and complicated model browsing.
 
-![image](https://user-images.githubusercontent.com/34767327/185394677-63268cc8-b5b0-4cb5-88dc-f9b3926b2d25.png)
+![image](https://user-images.githubusercontent.com/34767327/185605289-2c17159a-537c-4a24-8f8c-066c189c231a.png)
 
 Provided by bundle:org.polarsys.kitalpha.composer.metamodel.allocation.base.model
 
 File name: org.polarsys.kitalpha.composer.metamodel.allocation.base.*
 
-### CODEMANAGERLAUNCHER
+### Code Manager Launcher
 
 This class allows launching programmatically a complete code generation.
 
@@ -84,7 +84,7 @@ Provided by bundle:org.polarsys.kitalpha.composer.core
 
 File name: [org.polarsys.kitalpha.composer.api.CodeManagerLauncher.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/api/CodeManagerLauncher.java)
 
-### CODEMANAGERREGISTRY
+### Code Manager Registry
 
 This class allows getting Strategies, Refineries and Generators contributing at the Manager extensions points.
 
@@ -92,20 +92,23 @@ Provided by bundle:org.polarsys.kitalpha.composer.core
 
 File name: [org.polarsys.kitalpha.composer.api.CodeManagerRegistry.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/api/CodeManagerRegistry.java)
 
-## Extensibility
+
+## How to use it
 Composer is an Eclipse plug-in that defined four extension points:
 * Bindings extension point: permits to bind a semantic metamodel to an allocation metamodel.
 * Strategy extension point: permits to create an allocation model from a semantic model.
 * Refinery extension point: permits to refine an allocation model with additional informations. A refinery is specific to an allocation metamodel. The refinery does the clever work.
 * Generators extension point: permits to contribute an entry point for a code generator in order to know itself from the code generator manager.
 
-### CONTRIBUTING A BINDING TO COMPOSER
+### Contributing an Allocation Metamodel and a Binding to a given semantic metamodel
+
+Define a new EMF metamodel by inheriting the allocation metamodel one, and register it on the given extension point.
 
 Provided by bundle:org.polarsys.kitalpha.composer.core
 
 Extension point name: [org.polarsys.kitalpha.composer.allocation.binding](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/schema/org.polarsys.kitalpha.composer.allocation.binding.exsd).
 
-Contributing a binding to composer is done through the following extension (in the bundle plugin.xml file):
+Contributing a binding to Composer is done through the following extension (in the bundle plugin.xml file):
 
 ```
 <extension
@@ -126,25 +129,23 @@ Contributing a binding to composer is done through the following extension (in t
 ```
 
 Binding Declaration Attributes:
-Id	The unique ID for the binding.
-(mandatory)
-Name	The Name of the Workflow.
-(mandatory)
-Description	A quick description for users. 
-(optional)
-NsUri	The namespace URI of the allocation metamodel.
+* `id`:	The unique ID for the binding (mandatory)
+* `name`:	The Name of the Workflow (mandatory)
+* `description`:	A quick description for users (optional)
+* `nsUri`:	The namespace URI of the allocation metamodel
 
 Business Metamodel Declaration Attributes: 
-NsUri	The namespace URI of the business metamodel. (mandatory)
+* `nsUri`	The namespace URI of the business metamodel (mandatory)
 
+### Contributing a Strategy
 
-### CONTRIBUTING A STRATEGY TO COMPOSER
+The strategy will allows to create an allocation model from a semantic model
 
 Provided by bundle:org.polarsys.kitalpha.composer.core
 
 Extension point name: [org.polarsys.kitalpha.composer.allocation.strategies](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/schema/org.polarsys.kitalpha.composer.allocation.strategies.exsd).
 
-Contributing a strategy to composer is done through the following extension (in the bundle plugin.xml file):
+Contributing a strategy to Composer is done through the following extension (in the bundle plugin.xml file):
 
 ```
 <extension
@@ -159,28 +160,26 @@ Contributing a strategy to composer is done through the following extension (in 
 ```
 
 Strategy Declaration Attributes: 
-Id	The ID of the Strategy.
-(mandatory)
-Name	The Name of the strategy.
-(mandatory)
-Description	A quick description for users. 
-NsUri	The namespace URI of the allocation metamodel where the strategy is applicable on.
-Class	A class that respects the contract of IStrategy. This class knows how to create an allocation model from a semantic model.
+* `id`:	The ID of the Strategy. (mandatory)
+* `name`:	The Name of the strategy. (mandatory)
+* `description`:	A quick description for users. 
+* `nsUri`:	The namespace URI of the allocation metamodel where the strategy is applicable on.
+* `class`:	A class that respects the contract of IStrategy. This class knows how to create an allocation model from a semantic model.
 
-#### INTERFACE
+#### Interface
 This interface specifies the contract for providing allocation strategy.
 
 Provided by bundle:org.polarsys.kitalpha.composer.core
 
 File name: [org.polarsys.kitalpha.composer.extension.points.IStrategy.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/extension/points/IStrategy.java)
 
-### CONTRIBUTING A REFINERY TO COMPOSER
+### Contributing a Refinery
 
 Provided by bundle:org.polarsys.kitalpha.composer.core
 
 Extension point name: [org.polarsys.kitalpha.composer.allocation.refineries](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/schema/org.polarsys.kitalpha.composer.allocation.refineries.exsd).
 
-Contributing a refinery to composer is done through the following extension (in the bundle plugin.xml file):
+Contributing a refinery to Composer is done through the following extension (in the bundle plugin.xml file):
 
 ```
 <extension
@@ -195,13 +194,11 @@ Contributing a refinery to composer is done through the following extension (in 
 ```
 
 Refinery Declaration Attributes: 
-Id	The ID of the Refinery.
-(mandatory)
-Name	The Name of the Refinery.
-(mandatory)
-Description	A quick description for users. 
-NsUri	The namespace URI of the allocation metamodel where the refinery is applicable on.
-Class	A class that respects the contract of IRefinery. This class knows how to refine the allocation model with complex browsing on the business model.
+* `id`:	The ID of the Refinery. (mandatory)
+* `name`:	The Name of the Refinery. (mandatory)
+* `description`:	A quick description for users.
+* `nsUri`:	The namespace URI of the allocation metamodel where the refinery is applicable on.
+* `class`:	A class that respects the contract of IRefinery. This class knows how to refine the allocation model with complex browsing on the business model.
 
 #### INTERFACE
 This interface specifies the contract for providing allocation refinery.
@@ -209,7 +206,7 @@ Provided by bundle:org.polarsys.kitalpha.composer.core
 File name: [org.polarsys.kitalpha.composer. extension.points.IRefinery.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/extension/points/IRefinery.java)
 
 
-### CONTRIBUTING A GENERATOR TO COMPOSER
+### Contributing a Generator
 
 Provided by bundle:org.polarsys.kitalpha.composer.core
 
@@ -229,21 +226,17 @@ Contributing a generator to composer is done through the following extension (in
 </extension>
 ```
 
-
-Refinery Declaration Attributes: 
-Id	The ID of the Generator.
-(mandatory)
-Name	The Name of the Generator.
-(mandatory)
-Description	A quick description for users. 
-NsUri	The namespace URI of the allocation metamodel where the Generator is applicable on. (mandatory)
-Class	A class that respects the contract of IGenerator. This class call the generation program (scripts, java code …). (mandatory)
+Generator Declaration Attributes: 
+* `id`:	The ID of the Generator (mandatory)
+* `name`:	The Name of the Generator (mandatory)
+* `description`:	A quick description for users. 
+* `nsUri`:	The namespace URI of the allocation metamodel where the Generator is applicable on. (mandatory)
+* `class`:	A class that respects the contract of IGenerator. This class call the generation program (scripts, java code …). (mandatory)
 
 #### INTERFACE
 This interface specifies the contract for providing a generator entry point.
 Provided by bundle:org.polarsys.kitalpha.composer.core
 File name: [org.polarsys.kitalpha.composer.extension.points.IGenerator.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/extension/points/IGenerator.java)
-
 
  
 # Transposer
