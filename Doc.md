@@ -738,9 +738,9 @@ Declaring a constraint category is done through the following extension (in the 
 ```
 
 ConstraintBindings Declaration Attributes: 
-Category	To reference a single constraint category and all of the constraints that it includes
-Constraints	Do Not Use
-Context	References the ID of a context that is bound to one or more constraints. Always Use : « org.polarsys.kitalpha.accuracy.clientContext » 
+* `Category`:	To reference a single constraint category and all of the constraints that it includes
+* `Constraints`:	Do Not Use
+* `Context`:	References the ID of a context that is bound to one or more constraints. Always Use : « org.polarsys.kitalpha.accuracy.clientContext » 
 
 ### Declaring Validation Rules Mapping to Business Metamodel
 ####	Declaring Validation Rules Mapping to Business Metamodel
@@ -766,16 +766,18 @@ Declaring a validation rule mapping to metamodel is done through the following e
 
 
 ConstraintProvider Declaration Attributes:
-Class	The Class provider class that will provide batch and live constraints. 
+* `Class`:	The Class provider class that will provide batch and live constraints. 
 If you declare OCL Validation Rules, your provider should extend org.polarsys.kitalpha.validation.ocl.provider.generic.GenericOCLConstraintProvider
 If you declare JAVA Validation Rules, your provider should extend 
 [org.polarsys.kitalpha.validation.java.provider.generic.GenericJavaConstraintProvider](https://github.com/eclipse/kitalpha/blob/master/accuracy/plugins/org.polarsys.kitalpha.accuracy/src/org/polarsys/kitalpha/validation/java/provider/generic/GenericJavaConstraintProvider.java)
 
 Package Declaration Attributes:
-NamespaceUri	The namespace URI of an EMF package supported by the constraint provider.
+* `NamespaceUri`:	The namespace URI of an EMF package supported by the constraint provider.
 
 Note : If you declaring JAVA Validation Rules, you have to contribute another extension point :
+
 Provided by bundle: org.eclipse.emf.validation
+
 Extension point name: org.polarsys.kitalpha.validation.java.
 
 
