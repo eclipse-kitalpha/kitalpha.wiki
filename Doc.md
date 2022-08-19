@@ -53,14 +53,18 @@ This project suggests doing to create code generation software, which will be ex
 * To use several code generators;
 * To define code generation strategies.
 
-Three concepts are introduced in this project:
-* Allocation metamodel: may be compared to a generation plan, it defines generation properties and refers to the semantic metamodel;
-* Strategy: permits to construct an allocation model conforms to a specific allocation metamodel;
-* Refinery: permits to complete the properties of the allocation model by making complex model browsing if it is necessary.
+The generation can be launched: 
+* Through UI
+* Through CommandLine
+* Through Code
 
-The next schema shows an abstract description of the concepts introduced by Composer.
+![image](https://user-images.githubusercontent.com/34767327/185610207-35b3a20d-e968-4327-8409-ee7512bc3ad6.png)
 
-![image](https://user-images.githubusercontent.com/34767327/185394622-4b3dc741-5655-4df0-9905-5055e130349f.png)
+Four concepts are introduced in this project:
+* `Allocation metamodel`: may be compared to a generation plan, it defines generation properties and refers to the semantic metamodel;
+* `Strategy`: A Strategy is an algorithm that produces an “Allocation model” from "One model / A set of Model Elements. Given a model or a set of elements, the allocation returns a “Root”, containing a set of “Files” referencing a set of “Types”. You can have multiple strategies for the same Allocations: they will represent different ways to organize the code in the files. You’ll select the one that fits to your need and configure it
+* `Refinery`: Now that the one Strategy has produced the Allocation, we need to refine it. Refining the allocation is actually the process to Reorder elements in one file, add forward declarations, Identify the need to add “imports” or #includes. The refinery is here to satisfy all the constraints given by the strategy. You can have multiple strategies, but you’ll have only one refiner generated language. The Refinery receives an Allocation, and it has to process and enrich it with all sort of details. Once the Refinery has done it’s job, all the complex job has been done and we can apply all our generation pattenrs.The generation code is now very simple, no logic inside !You don’t have any more to care about elements order, imports, etc.. Everything has already been decided.
+* `Generators`: Now that all the complex job has been done, we can delegate the generation to any technology : EGF, Acceleo, StringTemplate, Jet , Java ... The contract here is simply to do what has been written in the Allocation
 
 ## Interfaces
 Composer provides some Services allowing to call/manipulate it.
