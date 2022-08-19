@@ -1,7 +1,7 @@
 # eMDE
 eMDE is a component with a top-level metamodel which enables to support metamodel extensions by aggregation. This component is essentially used for viewpoint development.
 ## Public interface
-### DETAILED API
+### DETAILLED API
 The eMDE API has an EMF-based API deduced from the following metamodel.
  
 ![The eMDE metamodel](https://user-images.githubusercontent.com/34767327/185392161-61ed5de6-0737-42b6-865b-154d8efe3f8d.png)
@@ -16,10 +16,10 @@ eMDE offers an extension mechanism and the metamodel can be considered itself as
 Resource enables to retrieve a resource in the Eclipse platform / workspace, such as a document or model. During the search, it manages the workspace / platform priority.
 After being marked, a resource can be retrieve by criteria:
 * An identifier
-* A name
-* A domain
-* A version
-* A set of tags
+* a name
+* a domain
+* a version
+* a set of tags
 
 ## API
 
@@ -39,7 +39,7 @@ Attributes of the ResourceReuse extension point:
 * `id`:	The ID of the resource (mandatory)
 * `name`:	The Name of the resource (mandatory)
 * `path`:	Path to access the resource
-* `version`: A version associated to the resource 
+* `version`: a version associated to the resource 
 * `domain`: The resource domain
 * `tags`:	A set of tags separated by a comma
 
@@ -47,11 +47,11 @@ Attributes of the ResourceReuse extension point:
 # Composer
 ## Objectives
 This project suggests doing to create code generation software, which will be extensible by the user easily. This software offers the bellow possibilities:
-* To generate several languages (IDL, JAVA, C++, XML, etc.) ;
-* To extend the templates code generator;
-* To add other generation modules;
-* To use several code generators;
-* To define code generation strategies.
+* to generate several languages (IDL, JAVA, C++, XML, etc.) ;
+* to extend the templates code generator;
+* to add other generation modules;
+* to use several code generators;
+* to define code generation strategies.
 
 The generation can be launched: 
 * Through UI
@@ -62,7 +62,7 @@ The generation can be launched:
 
 Four concepts are introduced in this project:
 * `Allocation metamodel`: may be compared to a generation plan, it defines generation properties and refers to the semantic metamodel;
-* `Strategy`: A Strategy is an algorithm that produces an “Allocation model” from "One model / A set of Model Elements. Given a model or a set of elements, the allocation returns a “Root”, containing a set of “Files” referencing a set of “Types”. You can have multiple strategies for the same Allocations: they will represent different ways to organize the code in the files. You’ll select the one that fits to your need and configure it
+* `Strategy`: a Strategy is an algorithm that produces an “Allocation model” from "One model / a set of Model Elements. Given a model or a set of elements, the allocation returns a “Root”, containing a set of “Files” referencing a set of “Types”. You can have multiple strategies for the same Allocations: they will represent different ways to organize the code in the files. You’ll select the one that fits to your need and configure it
 * `Refinery`: Now that the one Strategy has produced the Allocation, we need to refine it. Refining the allocation is actually the process to Reorder elements in one file, add forward declarations, Identify the need to add “imports” or #includes. The refinery is here to satisfy all the constraints given by the strategy. You can have multiple strategies, but you’ll have only one refiner generated language. The Refinery receives an Allocation, and it has to process and enrich it with all sort of details. Once the Refinery has done it’s job, all the complex job has been done and we can apply all our generation pattenrs.The generation code is now very simple, no logic inside !You don’t have any more to care about elements order, imports, etc.. Everything has already been decided.
 * `Generators`: Now that all the complex job has been done, we can delegate the generation to any technology : EGF, Acceleo, StringTemplate, Jet , Java ... The contract here is simply to do what has been written in the Allocation
 
@@ -71,7 +71,7 @@ Composer provides some Services allowing to call/manipulate it.
 
 ### Generic Allocation Model 
 This metamodel is a generic metamodel, which defines the common concepts for all allocation metamodels. It defines several classes as Root, File and Type. Type refers to a semantic element, i.e. from the semantic model.
-An allocation metamodel can be compared to a generation plan. It defines the concept of file. A file has a name and a path and contains types. Each type refers to an element of the semantic model. An allocation metamodel may be extended with several concepts.
+An allocation metamodel can be compared to a generation plan. It defines the concept of file. a file has a name and a path and contains types. Each type refers to an element of the semantic model. An allocation metamodel may be extended with several concepts.
 This separation of concerns allows the developer to make very simple generation scripts without concern about complicated computation and complicated model browsing.
 
 ![image](https://user-images.githubusercontent.com/34767327/185605289-2c17159a-537c-4a24-8f8c-066c189c231a.png)
@@ -101,7 +101,7 @@ File name: [org.polarsys.kitalpha.composer.api.CodeManagerRegistry.java](https:/
 Composer is an Eclipse plug-in that defined four extension points:
 * Bindings extension point: permits to bind a semantic metamodel to an allocation metamodel.
 * Strategy extension point: permits to create an allocation model from a semantic model.
-* Refinery extension point: permits to refine an allocation model with additional informations. A refinery is specific to an allocation metamodel. The refinery does the clever work.
+* Refinery extension point: permits to refine an allocation model with additional informations. a refinery is specific to an allocation metamodel. The refinery does the clever work.
 * Generators extension point: permits to contribute an entry point for a code generator in order to know itself from the code generator manager.
 
 ### Contributing an Allocation Metamodel and a Binding to a given semantic metamodel
@@ -170,7 +170,7 @@ Strategy Declaration Attributes:
 * `nsUri`:	The namespace URI of the allocation metamodel where the strategy is applicable on.
 * `class`:	A class that respects the contract of IStrategy. This class knows how to create an allocation model from a semantic model.
 
-#### Interface
+#### API
 This interface specifies the contract for providing allocation strategy.
 
 Provided by bundle:org.polarsys.kitalpha.composer.core
@@ -204,7 +204,7 @@ Refinery Declaration Attributes:
 * `nsUri`:	The namespace URI of the allocation metamodel where the refinery is applicable on.
 * `class`:	A class that respects the contract of IRefinery. This class knows how to refine the allocation model with complex browsing on the business model.
 
-#### INTERFACE
+#### API
 This interface specifies the contract for providing allocation refinery.
 Provided by bundle:org.polarsys.kitalpha.composer.core
 File name: [org.polarsys.kitalpha.composer. extension.points.IRefinery.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/extension/points/IRefinery.java)
@@ -237,7 +237,7 @@ Generator Declaration Attributes:
 * `nsUri`:	The namespace URI of the allocation metamodel where the Generator is applicable on. (mandatory)
 * `class`:	A class that respects the contract of IGenerator. This class call the generation program (scripts, java code …). (mandatory)
 
-#### INTERFACE
+#### API
 This interface specifies the contract for providing a generator entry point.
 Provided by bundle:org.polarsys.kitalpha.composer.core
 File name: [org.polarsys.kitalpha.composer.extension.points.IGenerator.java](https://github.com/eclipse/kitalpha/blob/master/composer/plugins/org.polarsys.kitalpha.composer.core/src/org/polarsys/kitalpha/composer/extension/points/IGenerator.java)
@@ -294,14 +294,14 @@ The triggered order of tasks can be order can be
 ## Interfaces
 Transposer provides some Services allowing to call/manipulate it.
 
-### TRANSPOSERLAUNCHER
+### TransposerLauncher
 This class allows launching programmatically a complete transposer's process.
 
 Provided by bundle: org.polarsys.kitalpha.transposer.core
 
 File name: [org.polarsys.kitalpha.transposer.api.TransposerLauncher.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.core/src/org/polarsys/kitalpha/transposer/api/TransposerLauncher.java)
 
-### TRANSPOSERCONFIGURATION
+### TransposerConfiguration
 This class define cadence activities used for each Transposer Workflow Elements.
 Provided by bundle: org.polrsys.kitalpha.transposer.core
 
@@ -312,10 +312,10 @@ Transposer is an Eclipse plug-in that defined one extension point:
 * Declares mapping: to define a new mapping for transformation which holds the mappings between rules and their meta classes of the inputted model.
 * Bindings extension point: permits to bind a semantic metamodel to an allocation metamodel.
 * Strategy extension point: permits to create an allocation model from a semantic model.
-* Refinery extension point: permits to refine an allocation model with additional information. A refinery is specific to an allocation metamodel. The refinery does the clever work.
+* Refinery extension point: permits to refine an allocation model with additional information. a refinery is specific to an allocation metamodel. The refinery does the clever work.
 * Generators extension point: permits to contribute an entry point for a code generator in order to know itself from the code generator manager.
 
-### TRANSPOSERWORKFLOW
+### TransposerWorkflow
 Transposer uses Cadence to manage external activities. Four workflow elements are declared:
 * Pre Analysis,
 * Pre Scheduling,
@@ -326,44 +326,44 @@ Transposer Core declares the workflows and asks Cadence to run user-enabled exte
 ![image](https://user-images.githubusercontent.com/34767327/185395486-f93b22e1-6211-4cfe-af28-ca1fcb5b7c4c.png)
  
 
-#### ITRANSPOSERWORKFLOW
+#### ITransposerWorkflow
 This interface provides all Cadence IDs for each Workflow Elements and theirs parameters
 . 
 Provided by bundle: org.polarsys.kitalpha.transposer.core
 
 File name: [org.polarsys.kitalpha.transposer.api.ITransposerWorkflow.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.core/src/org/polarsys/kitalpha/transposer/api/ITransposerWorkflow.java)
 
-### CUSTOMISING THE THE TRANSPOSER BEHAVIOUR
+### Customising The The Transposer Behaviour
 Transposer provides main interfaces allowing to contribute / redefine the behaviour of Transposer.
-### ITRANSPOSER
+### ITransposer
 This interface allows contributing a new Transposer Process using the Transposer Architecture.
 
 Provided by bundle: org.polarsys.kitlpha.transposer.core
 
 File name: [org.polarsys.kitalpha.transposer.api.ITransposer.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.core/src/org/polarsys/kitalpha/transposer/api/ITransposer.java)
 
-### ISCHEDULER
+### IScheduler
 This interface defines objects allowing to de schedule rule application thanks to the dependency graph.
 
 Provided by bundle: org.polarsys.kitalpha.transposer.scheduler
 
 File name: [org.polarsys.kitalpha.transposer.scheduler.api.IScheduler.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.scheduler/src/org/polarsys/kitalpha/transposer/scheduler/api/IScheduler.java)
 
-### IRULEHANDLER
+### IRuleHandler
 This interface defines objects are responsible for rule discovery and rule inference.
 
 Provided by bundle: org.polarsys.kitalpha.transposer.rules.handler
 
 File name: [org.polarsys.kitalpha.transposer.rules.handler.api.IRuleHandler.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.rules.handler/src/org/polarsys/kitalpha/transposer/rules/handler/api/IRulesHandler.java)
 
-### ITRANSPOSERTASK
+### ITransposerTask
 This interface defines Transposer tasks objects.
 
 Provided by bundle: org.polarsys.kitalpha.transposer.scheduler
 
 File name: [org.polarsys.kitalpha.transposer.scheduler.api.ITransposerTask.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.scheduler/src/org/polarsys/kitalpha/transposer/scheduler/api/ITransposerTask.java)
 
-### CONTRIBUTING A SET OF RULES TO TRANSPOSER
+### Contributing a Set Of Rules to Transposer
 
 Provided by bundle: org.polarsys.kitalpha.transposer.core
 
@@ -414,14 +414,14 @@ IncompleteRule	Rule to be used when cycles occurs. During model transformation, 
 Context	May declare a local IContext that will complete the current one when this rule is executed. This IContext will “help” the rule do the job (cache queries results ...).
 
 
-#### INTERFACES
-#####	IRULE INTERFACE
+#### APIs
+#####	IRule Interface
 This interface specifies the contract for a Rule (complete or incomplete).
 Provided by bundle: org.polarsys.kitalpha.transposer.rules.handler
 File name: [org.polarsys.kitalpha.transposer.rules.handler.rules.api.IRule.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.rules.handler/src/org/polarsys/kitalpha/transposer/rules/handler/rules/api/IRule.java)
 
 
-#####	IDOMAINHELPER INTERFACE
+#####	IDomainHelper Interface
 Provided by bundle: org.polarsys.kitalpha.transposer.rules.handler
 File name: [org.polarsys.kitalpha.transposer.rules.handler.rules.api.IDomainhelper.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.rules.handler/src/org/polarsys/kitalpha/transposer/rules/handler/rules/api/IDomainHelper.java)
 
@@ -432,7 +432,7 @@ File name: [org.polarsys.kitalpha.transposer.rules.handler.rules.api.IDomainhelp
 This project defines an architecture to insert specific actions in an execution process. Cadence uses
 the Eclipse architecture profits by exploiting the concept of plug-in.
 
-### GENERAL SCHEMA
+### General Schema
 The next schema shows an abstract description of the concepts introduced in Cadence.
  
 ![image](https://user-images.githubusercontent.com/34767327/185395992-d466c5a8-f403-4c7b-9afd-003e3812f04d.png)
@@ -443,14 +443,14 @@ This Cadence defines three important concepts:
 * Workflow Element: a workflow element is a step in the workflow between a sub process and the next one;
 * Activity: an activity is an independent program that can be launch between to subprocesses, i.e. at a workflow element.
 
-### WORKFLOW ELEMENT AND ACTIVITY
+### Workflow Element and Activity
 ![image](https://user-images.githubusercontent.com/34767327/185396025-c682754a-28f5-49f6-b6ee-9e1705d11a52.png)
 In this schema we zoom on the workflow element and introduce the concept of parameters. The parameters in red are defined by the workflow element. All the activities that contribute for this workflow element receive these parameters. For instance a parameter could be a semantic model and an activity could be implemented to test and validate the model before another sub process execution. Obviously the activity can access to the semantic model and the workflow element has to declare it as a parameter.
 Each activity may define its own parameters, represented in blue on the previous schema. These parameters are also defined for the activity.
 
 ## Interfaces
 
-### CADENCELAUNCHER 
+### CadenceLauncher 
 Allows launching Cadence programmatically.
 It’s this class that your process should call in order to execute cadence. 
 
@@ -458,21 +458,21 @@ Provided by bundle:org.polarsys.kitalpha.cadence.core
 
 File name: [org.polarsys.kitalpha.cadence.core.api.CadenceLauncher.java](https://github.com/eclipse/kitalpha/tree/master/cadence/plugins/org.polarsys.kitalpha.cadence.core/src/org/polarsys/kitalpha/cadence/core/api)
 
-### CADENCEREGISTRY
+### CadenceRegistry
 This class allows getting activities, workflows, etc... contributing at the Cadence extensions points.
 
 Provided by bundle:org.polarsys.kitalpha.cadence.core
 
 File name:[org.polarsys.kitalpha.cadence.api.CadenceRegistry.java](https://github.com/eclipse/kitalpha/blob/master/cadence/plugins/org.polarsys.kitalpha.cadence.core/src/org/polarsys/kitalpha/cadence/core/api/CadenceRegistry.java)
 
-### CADENCEUIREGISTRY
+### CadenceUIRegistry
 This class allows to launch a Cadence execution from the Eclipse UI or to get the Map of activities.
 
 Provided by bundle:org.polarsys.kitalpha.cadence.ui
 
 File name: [org.polarsys.kitalpha.cadence.ui.api.CadenceUIRegistry.java](https://github.com/eclipse/kitalpha/blob/master/cadence/plugins/org.polarsys.kitalpha.cadence.ui/src/org/polarsys/kitalpha/cadence/ui/api/CadenceUiRegistry.java)
 
-### CADENCETAB
+### CadenceTab
 This class extends AbstractLaunchConfigurationTab and allows providing a tab for the Launch Configuration UI eclipse mechanism.
 
 Provided by bundle:org.polarsys.kitalpha.cadence.ui
@@ -484,9 +484,9 @@ Cadence is an Eclipse plug-in that defined two extension points:
 * Workflow extension point: permits to define a workflow and its workflow elements ;
 * Activity extension point: permits to define activity related to a workflow element.
 
-A program is identified as a workflow if it can be divided in sub processes. A workflow can define many Workflow elements. Many activities can be defined for one workflow element and an activity can be defined for several workflow elements.
+A program is identified as a workflow if it can be divided in sub processes. a workflow can define many Workflow elements. Many activities can be defined for one workflow element and an activity can be defined for several workflow elements.
 
-### CONTRIBUTING A WORKFLOW TO A PROCESS
+### Contributing a Workflow to a Process
 Provided by bundle:org.polarsys.kitalpha.cadence.core
 
 Extension point name: [org.polarsys.kitalpha.cadence.workflow.declaration](https://github.com/eclipse/kitalpha/blob/master/cadence/plugins/org.polarsys.kitalpha.cadence.core/schema/org.polarsys.kitalpha.cadence.workflow.declaration.exsd).
@@ -547,7 +547,7 @@ Description	A quick description for users about the workflow.
 (optional)
 Type	The type of the declared parameter (String, List<EObject>, etc …)
 
-### CONTRIBUTING ACTIVITY TO A WORKFLOW
+### Contributing Activity to a Workflow
 Provided by bundle: org.polarsys.kitalpha.cadence.core
 Extension point name: [org.polarsys.kitalpha.cadence.core.activity.declaration](https://github.com/eclipse/kitalpha/blob/master/cadence/plugins/org.polarsys.kitalpha.cadence.core/schema/org.polarsys.kitalpha.cadence.activity.declaration.exsd).
 Contributing an activity to a workflow is done through the following extension (in the bundle plugin.xml file):
@@ -582,7 +582,7 @@ WorkflowIdentifier	The ID of the contributed Workflow
 WorkflowElementIdentifier	The ID of the contributed WorkflowElement
 ActivityClass	The JAVA Class of the Activity (implements IActivity, see below)
 
-#### INTERFACE
+#### API
 This interface specifies the contract for providing activity.
 
 Provided by bundle:org.polarsys.kitalpha.cadence.core
@@ -608,8 +608,8 @@ Here is an organization sample:
 ![image](https://user-images.githubusercontent.com/34767327/185396235-2f7a4767-63ae-4542-8221-56bd6a8ae78b.png)
 
 
-### DECLARING VALIDATION RULES
-#### THE OCL FILE
+### Declaring Validation Rules
+#### The Ocl File
 An OCL file contains one or more invariants (at your convenience).
 ```
 constraint0001.ocl:
@@ -625,7 +625,7 @@ endpackage
 
 ```
 
-#### THE JAVA FILE
+#### The Java File
 It is possible to use the Java Language to check rules. You have to write a Java Class that implements the IJavaConstraint contract (see below). The WriterNameStartsWithUpperCase is a sample:
 
 ```
@@ -644,7 +644,7 @@ public class WriterNameStartsWithUpperCase implements IJavaConstraint<Writer> {
 }
 
 ```
-####	INTERFACE
+####	Interface
 
 Provided by bundle : org.polarsys.kitalpha.accuracy
 
@@ -654,7 +654,7 @@ File name: [org.polarsys.kitalpha.validation.java.provider.generic.IJavaConstrai
 
 
 
-#### CONFIGURATION FILE
+#### Configuration File
 This file describes which constraints files have to be loaded, and for each invariant that will be found in OCL files and each provided JAVA constraints:
 * Name.
 * Message.
@@ -671,7 +671,7 @@ Be sure that the CommonRootCategory is set to at least the category on the bindi
 The content of the file is separated into two parts: 
 * The header
 * The constraints
-####	THE HEADER
+####	The Header
 The header of the configuration file contains the following data:
 * CommonRootCategory: The common category for all constraints
 * ConstraintsFolder: the folder that contains all OCL files
@@ -694,7 +694,7 @@ constraint0002
 
 ```
 
-####	THE CONSTRAINTS
+####	The Constraints
 This part of the configuration file contains all constraints. 
 A constraint specifies the following data:
 * Name: the name of the constraint.
@@ -727,8 +727,8 @@ The key of information has the following pattern:
 OCL: <ocl_file_name>.Invariant.<invariant_name>.<data_to_set>
 Java: <requirement_id>.Invariant.<invariant_id>.<data_to_set>
 
-### CONTRIBUTING CONSTRAITNES TO ACCURACY
-#### DECLARING A CONSTRAINT CATEGORY FOR THE VALIDATION RULES
+### Contributing Constraitnes to Accuracy
+#### Declaring a Constraint Category For The Validation Rules
 
 Provided by bundle: org.eclipse.emf.validation
 
@@ -751,8 +751,8 @@ Category	To reference a single constraint category and all of the constraints th
 Constraints	Do Not Use
 Context	References the ID of a context that is bound to one or more constraints. Always Use : « org.polarsys.kitalpha.accuracy.clientContext » 
 
-### DECLARING VALIDATION RULES MAPPING TO BUSINESS METAMODEL
-####	DECLARING VALIDATION RULES MAPPING TO BUSINESS METAMODEL
+### Declaring Validation Rules Mapping to Business Metamodel
+####	Declaring Validation Rules Mapping to Business Metamodel
 
 Provided by bundle: org.eclipse.emf.validation
 
