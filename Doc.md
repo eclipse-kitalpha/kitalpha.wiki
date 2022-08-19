@@ -21,25 +21,27 @@ After being marked, a resource can be retrieve by criteria:
 * A version
 * A set of tags
 
-## Interfaces
-### RESOURCEHELPER
-This class retrieves programmatically a resource.
+## API
+
+### ResourceHelper
+
+This class provide API to retrieve programmatically a resource.
+
 Provided by bundle: org.polarsys.kitalpha.resourcereuse
+
 File name: [org.polarsys.kitalpha.resourcereuse.helper.ResourceHelper.java](https://github.com/eclipse/kitalpha/blob/master/resource%20reuse/plugins/org.polarsys.kitalpha.resourcereuse/src/org/polarsys/kitalpha/resourcereuse/helper/ResourceHelper.java)
 
-## Extensibility
-### CONTRIBUTING TO RESOURCEREUSE
+### Contributing a resource to ResourceReuse registry
+
+To contribute a resource is done through extension point [org.polarsys.kitalpha.resourcereuse.resources](https://github.com/eclipse/kitalpha/blob/master/resource%20reuse/plugins/org.polarsys.kitalpha.resourcereuse/schema/resources.exsd)
 
 Attributes of the ResourceReuse extension point: 
-id	The ID of the resource
-(mandatory)
-name	The Name of the resource.
-(mandatory)
-Path	Path to access the resource
-version	A version associated to the resource 
-Domain	The resource domain
-Tags	A set of tags separated by a comma
-
+* `id`:	The ID of the resource (mandatory)
+* `name`:	The Name of the resource (mandatory)
+* `path`:	Path to access the resource
+* `version`: A version associated to the resource 
+* `domain`: The resource domain
+* `tags`:	A set of tags separated by a comma
 
 
 # Composer
