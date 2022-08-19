@@ -295,6 +295,7 @@ The triggered order of tasks can be order can be
 Transposer provides some Services allowing to call/manipulate it.
 
 ### TransposerLauncher
+
 This class allows launching programmatically a complete transposer's process.
 
 Provided by bundle: org.polarsys.kitalpha.transposer.core
@@ -302,7 +303,9 @@ Provided by bundle: org.polarsys.kitalpha.transposer.core
 File name: [org.polarsys.kitalpha.transposer.api.TransposerLauncher.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.core/src/org/polarsys/kitalpha/transposer/api/TransposerLauncher.java)
 
 ### TransposerConfiguration
+
 This class define cadence activities used for each Transposer Workflow Elements.
+
 Provided by bundle: org.polrsys.kitalpha.transposer.core
 
 File name: [org.polarsys.kitalpha.transposer.api.TransposerConfiguration.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.core/src/org/polarsys/kitalpha/transposer/api/TransposerConfiguration.java)
@@ -327,14 +330,16 @@ Transposer Core declares the workflows and asks Cadence to run user-enabled exte
  
 
 #### ITransposerWorkflow
-This interface provides all Cadence IDs for each Workflow Elements and theirs parameters
-. 
+
+This interface provides all Cadence IDs for each Workflow Elements and theirs parameters.
+ 
 Provided by bundle: org.polarsys.kitalpha.transposer.core
 
 File name: [org.polarsys.kitalpha.transposer.api.ITransposerWorkflow.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.core/src/org/polarsys/kitalpha/transposer/api/ITransposerWorkflow.java)
 
 ### Customising The The Transposer Behaviour
 Transposer provides main interfaces allowing to contribute / redefine the behaviour of Transposer.
+
 ### ITransposer
 This interface allows contributing a new Transposer Process using the Transposer Architecture.
 
@@ -374,58 +379,52 @@ You can show below the extension point description:
 
  
 Extension Declaration Attributes: 
-Id	The ID of the Transposer contribution.
-(mandatory)
-Name	The Name of the Transposer contribution.
-
+* `Id`:	The ID of the Transposer contribution. (mandatory)
+* `Name`:	The Name of the Transposer contribution.
 
 Mapping Declaration Attributes:
-MappingPurpose	The purpose of the Mapping.
-(mandatory)
-MappingName	The Name of the Mapping.
-
-Description	A quick description for users.
-Private	Allows to hide the mapping in the User Interface
-ExtendedMappingExtensionID	The extended Transposer Mapping by this one.
-DomainHelper	The Domain Helper class used by this mapping.
-Context	The Context class used by this mapping.
-If not provided then it’s the GenericContext class that will be used.
+* `MappingPurpose`:	The purpose of the Mapping. (mandatory)
+* `MappingName`:	The Name of the Mapping.
+* `Description`:	A quick description for users.
+* `Private`:	Allows to hide the mapping in the User Interface
+* `ExtendedMappingExtensionID`:	The extended Transposer Mapping by this one.
+* `DomainHelper`:	The Domain Helper class used by this mapping.
+* `Context`:	The Context class used by this mapping. If not provided then it’s the GenericContext class that will be used.
 
 MappingPackage Declaration Attributes:
-Name	The name of the MappingPackage.
-(mandatory)
+* `Name`:	The name of the MappingPackage. (mandatory)
+
 MappingElement Declaration Attributes:
-Name	The Name of the Mapping.
-(mandatory)
-ReuseExtendedElementDefaultPossibility	Defines if this MappingElement should reuse the DefaultPossibility definition extended by this one.
-
-ReuseExtendedElementPossibilities	Defines if this MappingElement should reuse the Possibilities definition extended by this one.
-
-DomainMetaClass	The domain class.
+* `Name`:	The Name of the Mapping. (mandatory)
+* `ReuseExtendedElementDefaultPossibility`:	Defines if this MappingElement should reuse the DefaultPossibility definition extended by this one.
+* `ReuseExtendedElementPossibilities`:	Defines if this MappingElement should reuse the Possibilities definition extended by this one.
+* `DomainMetaClass`:	The domain class.
 
 DefaultMappingPossibility or MappingPossibility Declaration Attributes:
-Enabled	Define if the rule should enable or not.
-By default TRUE.
-Name	The Name of the DefaultMappingPossiblity element.
-
-CompleteRule	The standard rule to be used when no cycles occur on the model element we want to transpose.
-IncompleteRule	Rule to be used when cycles occurs. During model transformation, it allows continuing the process by creating a “stake holder” element, and the engine will “fill” this element at the end of the transformation.
+* `Enabled`:	Define if the rule should enable or not. By default TRUE.
+* `Name`:	The Name of the DefaultMappingPossiblity element.
+* `CompleteRule`:	The standard rule to be used when no cycles occur on the model element we want to transpose.
+* `IncompleteRule`:	Rule to be used when cycles occurs. During model transformation, it allows continuing the process by creating a “stake holder” element, and the engine will “fill” this element at the end of the transformation.
 
 Context	May declare a local IContext that will complete the current one when this rule is executed. This IContext will “help” the rule do the job (cache queries results ...).
 
-
 #### APIs
 #####	IRule Interface
+
 This interface specifies the contract for a Rule (complete or incomplete).
+
 Provided by bundle: org.polarsys.kitalpha.transposer.rules.handler
+
 File name: [org.polarsys.kitalpha.transposer.rules.handler.rules.api.IRule.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.rules.handler/src/org/polarsys/kitalpha/transposer/rules/handler/rules/api/IRule.java)
 
 
 #####	IDomainHelper Interface
+
 Provided by bundle: org.polarsys.kitalpha.transposer.rules.handler
+
 File name: [org.polarsys.kitalpha.transposer.rules.handler.rules.api.IDomainhelper.java](https://github.com/eclipse/kitalpha/blob/master/transposer/plugins/org.polarsys.kitalpha.transposer.rules.handler/src/org/polarsys/kitalpha/transposer/rules/handler/rules/api/IDomainHelper.java)
 
- 
+
 # Cadence
 
 ## Objectives
@@ -436,7 +435,6 @@ the Eclipse architecture profits by exploiting the concept of plug-in.
 The next schema shows an abstract description of the concepts introduced in Cadence.
  
 ![image](https://user-images.githubusercontent.com/34767327/185395992-d466c5a8-f403-4c7b-9afd-003e3812f04d.png)
-
 
 This Cadence defines three important concepts:
 * Workflow: a workflow is a process where several sub processes (p1, p2, …) are executed one after others;
@@ -450,7 +448,7 @@ Each activity may define its own parameters, represented in blue on the previous
 
 ## Interfaces
 
-### CadenceLauncher 
+### CadenceLauncher
 Allows launching Cadence programmatically.
 It’s this class that your process should call in order to execute cadence. 
 
@@ -525,30 +523,25 @@ Contributing a workflow to a process is done through the following extension (in
 Only one workflow can be defined per extension.  
 
 Worflow Declaration Attributes:
-Identifier	The ID of the workflow.
-(mandatory)
-Name	The Name of the Worflow.
-(mandatory)
-Description	A quick description for users about the workflow. 
-(optional)
+* `identifier`:	The ID of the workflow. (mandatory)
+* `name`:	The Name of the Worflow. (mandatory)
+* `description`:	A quick description for users about the workflow. (optional)
 
 Workflow Element Declaration Attributes: 
-Identifier	The ID of the WorkflowElement.
-(mandatory)
-Name	The Name of the WorflowElement.
-(mandatory)
-Description	A quick description for users about the workflowElement. 
-orderNumber	This attribute allows to sort WorkFlowElements by order.
+* `identifier`:	The ID of the WorkflowElement. (mandatory)
+* `name`:	The Name of the WorflowElement. (mandatory)
+* `description`:	A quick description for users about the workflowElement. 
+* `orderNumber`:	This attribute allows to sort WorkFlowElements by order.
 
 ParameterDefinitionAttributes:
-Name	The Name of the Workflow.
-(mandatory)
-Description	A quick description for users about the workflow. 
-(optional)
-Type	The type of the declared parameter (String, List<EObject>, etc …)
+* `name`:	The Name of the Workflow. (mandatory)
+* `description`:	A quick description for users about the workflow. (optional)
+* `type`:	The type of the declared parameter (String, List<EObject>, etc …)
 
 ### Contributing Activity to a Workflow
+
 Provided by bundle: org.polarsys.kitalpha.cadence.core
+
 Extension point name: [org.polarsys.kitalpha.cadence.core.activity.declaration](https://github.com/eclipse/kitalpha/blob/master/cadence/plugins/org.polarsys.kitalpha.cadence.core/schema/org.polarsys.kitalpha.cadence.activity.declaration.exsd).
 Contributing an activity to a workflow is done through the following extension (in the bundle plugin.xml file):
 
@@ -572,15 +565,13 @@ Contributing an activity to a workflow is done through the following extension (
 
 
 Activity Declaration Attributes: 
-Identifier	The ID of the Activity.
-(mandatory)
-Name	The Name of the WorflowElement.
-(mandatory)
-Description	A quick description for users about the workflowElement. 
-Multiple	
-WorkflowIdentifier	The ID of the contributed Workflow
-WorkflowElementIdentifier	The ID of the contributed WorkflowElement
-ActivityClass	The JAVA Class of the Activity (implements IActivity, see below)
+* `Identifier`:	The ID of the Activity. (mandatory)
+* `Name`:	The Name of the WorflowElement. (mandatory)
+* `Description`:	A quick description for users about the workflowElement. 
+* `Multiple`	
+* `WorkflowIdentifier`:	The ID of the contributed Workflow
+* `WorkflowElementIdentifier`:	The ID of the contributed WorkflowElement
+* `ActivityClass`:	The JAVA Class of the Activity (implements IActivity, see below)
 
 #### API
 This interface specifies the contract for providing activity.
@@ -697,11 +688,11 @@ constraint0002
 ####	The Constraints
 This part of the configuration file contains all constraints. 
 A constraint specifies the following data:
-* Name: the name of the constraint.
-* Message: the message to display when the constraint is not checked.
-* Severity: the severity of the constraint (value between: NULL, INFO, WARNING, ERROR and CANCEL).
-* Categories: the categories of the constraint (in addition of the common category).
-* Code: the code of the constraint.
+* `Name`: the name of the constraint.
+* `Message`: the message to display when the constraint is not checked.
+* `Severity`: the severity of the constraint (value between: NULL, INFO, WARNING, ERROR and CANCEL).
+* `Categories`: the categories of the constraint (in addition of the common category).
+* `Code`: the code of the constraint.
 Here is a sample of a constraint part of the configuration file:
 ```
 #============= Constraint constraint0001/writers_have_written/Rule Type = OCL
