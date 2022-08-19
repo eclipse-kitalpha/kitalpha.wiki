@@ -1,7 +1,7 @@
 # eMDE
 eMDE is a component with a top-level metamodel which enables to support metamodel extensions by aggregation. This component is essentially used for viewpoint development.
 ## Public interface
-### DETAILLED API
+### API
 The eMDE API has an EMF-based API deduced from the following metamodel.
  
 ![The eMDE metamodel](https://user-images.githubusercontent.com/34767327/185392161-61ed5de6-0737-42b6-865b-154d8efe3f8d.png)
